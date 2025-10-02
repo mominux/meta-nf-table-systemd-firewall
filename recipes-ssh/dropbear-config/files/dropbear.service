@@ -1,0 +1,18 @@
+[Unit]
+Description=Dropbear SSH server (hardened)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# -F: foreground (systemd supervises)
+# -s: disable ALL password auth
+# -K 60: server keepalive every 60s
+# -I 300: idle timeout 300s
+# -p 22: listen port
+# NOTE: We do NOT use -w, because that blocks ALL root logins (incl. key-based).
+ExecStart=/usr/sbin/dropbear -F -s -K 60 -I 300 -p 22
+Restart=on-failure
+RestartSec=1s
+
+[Install]
+WantedBy=multi-user.target
